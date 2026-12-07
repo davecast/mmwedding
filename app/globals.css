@@ -121,6 +121,16 @@ body {
   transition: background-color 400ms var(--ease-out-quart), color 400ms var(--ease-out-quart);
 }
 
+/* Phones ignore the clip on body and widen the page instead, so clip here too
+   (things waiting to slide in sit just past the edge). "clip" keeps sticky elements working. */
+main { overflow-x: clip; }
+
+/* On phones, content waiting to slide in from the side would stick out of the screen and
+   allow horizontal scrolling, so it only fades in. */
+@media (max-width: 767px) {
+  [data-reveal="side"] { transform: none !important; }
+}
+
 h1, h2, h3, h4, h5 {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -175,6 +185,13 @@ input, select, textarea { caret-color: var(--gold-ink); }
   pointer-events: none;
 }
 
+/* Phones: frames sit closer to the edge. The card's side padding must stay larger than
+   the innermost line (26px here, 38px on bigger screens) or text crosses the border. */
+@media (max-width: 767px) {
+  .framed-double::before { inset: 24px 16px; }
+  .framed-double::after { inset: 14px 26px; }
+}
+
 /* Hover card on the wedding-party photos: two thin crossing frames */
 .member-card::before,
 .member-card::after {
@@ -207,7 +224,7 @@ input, select, textarea { caret-color: var(--gold-ink); }
   position: absolute;
   left: 50%;
   top: calc(100% + 9px);
-  height: calc(4rem - 9px);
+  height: var(--timeline-gap, 4rem);
   width: 1px;
   background: var(--line);
 }
@@ -267,6 +284,19 @@ input, select, textarea { caret-color: var(--gold-ink); }
   background: transparent;
   border: 0;
   transition: background-color 300ms var(--ease-out-quart), color 300ms var(--ease-out-quart), transform 160ms var(--ease-out-quart);
+}
+/* Labels stay on one line. On phones size and padding follow the screen width, with room to
+   spare for phones set to a larger font size. */
+.btn {
+  white-space: nowrap;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .btn {
+    padding-inline: min(2.75rem, 5vw);
+    font-size: min(1.1rem, 4vw);
+    letter-spacing: 0.08em;
+  }
 }
 .btn::before,
 .btn::after {

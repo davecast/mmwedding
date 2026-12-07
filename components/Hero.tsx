@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { useLoaderReady } from "./loader";
 import { Mask } from "./Mask";
 
-const WEDDING = new Date("2026-12-18T15:00:00").getTime();
+// -04:00 is Venezuela time, so guests abroad count down to the same moment.
+const WEDDING = new Date("2027-01-18T18:30:00-04:00").getTime();
 
 type Phase =
   | { kind: "before"; parts: readonly (readonly [string, number])[] }

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 type Direction = "up" | "down" | "left" | "right" | "fade";
 
@@ -22,17 +22,22 @@ export function Reveal({
   from = "up",
   delay = 0,
   className,
+  style,
 }: {
   children: ReactNode;
   from?: Direction;
   delay?: number;
   className?: string;
+  style?: CSSProperties;
 }) {
   const reduce = useReducedMotion();
   const { x, y } = offsets[from];
   return (
     <motion.div
+      // Sideways entrances are turned into a plain fade on phones (see globals.css)
+      data-reveal={x ? "side" : undefined}
       className={className}
+      style={style}
       initial={reduce ? false : { opacity: 0, x, y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -80px 0px" }}

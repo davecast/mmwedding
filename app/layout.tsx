@@ -4,7 +4,7 @@ import "./globals.css";
 import { THEME_BOOT_SCRIPT } from "@/components/ThemeToggle";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-poppins" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "600"], variable: "--font-poppins" });
 
 export const metadata: Metadata = {
   title: "Marguin & María — ¡Nos casamos!",

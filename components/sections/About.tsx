@@ -1,10 +1,22 @@
 import Image from "next/image";
+// Imported (not referenced by path) so replacing a photo changes its URL and skips old caches
+import groom from "@/public/images/groom.jpg";
+import bride from "@/public/images/bride.jpg";
+import bible from "@/public/images/bible.jpg";
 import { Reveal } from "../Reveal";
 import { Mask } from "../Mask";
 
 const people = [
-  { name: "Marguin", role: "El novio", img: "/images/groom.jpg", side: "left" },
-  { name: "María", role: "La novia", img: "/images/bride.jpg", side: "right" },
+  { name: "Marguin", role: "El novio", img: groom, side: "left", summaryQuote: `"María es la única y exclusiva flor que existe en el jardín de mi Corazón"`
+    , quote: `
+De niño siempre quise amar a una sola persona y casarme con ella... en pocos días ese niño está a punto de demostrarme que hablaba en serio
+    `},
+  { name: "María", role: "La novia", img: bride, side: "right", summaryQuote: `"Marguin, mi amado vido"`,  quote: ` 
+Siempre soñé con un hombre que me amara y que amara a Dios sobre todo, ya por fin te encontré. 
+Ese hombre con el cual formaré una familia.
+    ` },
+  { name: "Dios", role: "Cordón de tres dobleces", img: bible, side: "left", summaryQuote: "",
+    quote: "Cristo es la ROCA en la que queremos fundamentar nuestra familia." },
 ] as const;
 
 const quote =
@@ -20,10 +32,11 @@ export function About() {
         <Reveal from="fade" delay={0.1}>
           <h2 className="text-center font-serif text-[clamp(1.9rem,3.2vw,2.6rem)] text-heading">¡Él se lo pidió y ella dijo que sí!</h2>
           <p className="mx-auto mt-8 max-w-3xl text-center text-sm">
-            Aenean aliquam augue turpis, in tempor elit condimentum sit amet. Phasellus a sapien tincidunt nunc dapibus mollis.
-            Etiam ultricies bibendum sodales. Nulla libero tortor, auctor at elit ut, pharetra placerat libero. Aenean gravida
-            in libero sed tincidunt. Nulla non mattis nisl, in imperdiet justo. Proin metus mauris, gravida vel ante et, ornare
-            laoreet libero sed ut quam vitae.
+          Estamos a punto de dar uno de los pasos más grandes de nuestra vida y estamos felices de que tu seas parte de esto, acompañanos en este día tan especial para nosotros y donde Dios es el centro. 
+</p>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-sm">
+          
+Nuestra historia ha sido una marcada por el amor y la gracia de Dios, acompañanos este día a celebrar esta Unión donde una de las promesas de Dios se cumple en nuestras vidas.
           </p>
         </Reveal>
 
@@ -38,16 +51,18 @@ export function About() {
                     alt={`${p.name}, ${p.role}`}
                     width={600}
                     height={600}
+                    sizes="(min-width: 768px) 430px, 100vw"
                     className="aspect-square w-full object-cover md:aspect-[5/6] md:w-[42%]"
                   />
                   <div
-                    className={`framed framed-double relative z-10 -mt-8 px-8 py-14 text-center md:mt-14 md:w-[60%] md:px-14 md:py-16 ${
+                    className={`framed framed-double relative z-10 -mt-8 px-10 py-14 text-center md:mt-14 md:w-[60%] md:px-14 md:py-16 ${
                       left ? "md:-ml-12" : "md:-mr-12"
                     }`}
                   >
                     <h3 className="text-4xl text-heading">{p.name}</h3>
                     <p className="mt-1 text-sm uppercase italic tracking-wide text-heading">{p.role}</p>
-                    <p className="mx-auto mt-6 max-w-sm text-[15px]">{quote}</p>
+                    {p.summaryQuote && <p className="mx-auto mt-6 max-w-sm text-[15px] font-bold italic">{p.summaryQuote}</p>}
+                    <p className="mx-auto mt-6 max-w-sm text-[15px]">{p.quote}</p>
                   </div>
                 </div>
               </Reveal>

@@ -9,23 +9,11 @@ import { BLESSINGS_UPDATED } from "./RsvpForm";
 type Quote = { text: string; name: string; role: string };
 
 /** Shown until the first guest leaves a blessing. */
-const sampleQuotes: Quote[] = [
-  {
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. In varius ante libero, a sollicitudin elit malesuada et. Nulla facilisi. Pellentesque magna diam, mattis a gravida eget, lobortis ut velit. Nam interdum hendrerit nisl et malesuada. Nulla facilisis velit neque, sed ultrices nibh facilisis non.",
-    name: "John Doe",
-    role: "Padrino principal",
-  },
-  {
-    text: "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper.",
-    name: "Emily Garcia",
-    role: "Dama de honor principal",
-  },
-  {
-    text: "Aenean aliquam augue turpis, in tempor elit condimentum sit amet. Phasellus a sapien tincidunt nunc dapibus mollis. Etiam ultricies bibendum sodales. Nulla libero tortor, auctor at elit ut, pharetra placerat libero.",
-    name: "Rachel Harris",
-    role: "Dama de honor",
-  },
-];
+const EMPTY_QUOTE: Quote = {
+  text: "Aquí estarán todas sus palabras de bendición para nosotros. Cada mensaje, cada oración y cada buen deseo formará parte de la historia que comenzamos a escribir juntos. ¡Queremos leerte y guardar tus palabras en nuestro corazón!",
+  name: "Marguin & María",
+  role: "Sé el primero en dejarnos tu bendición",
+};
 
 const leaf = "pointer-events-none absolute hidden w-[22rem] max-w-none select-none opacity-25 text-on-band md:block";
 
@@ -61,7 +49,7 @@ export function Testimonials() {
     return () => window.removeEventListener(BLESSINGS_UPDATED, load);
   }, [load]);
 
-  const quotes = live.length ? live : sampleQuotes;
+  const quotes = live.length ? live : [EMPTY_QUOTE];
 
   useEffect(() => {
     if (reduce || paused || quotes.length < 2) return;
@@ -82,8 +70,8 @@ export function Testimonials() {
       <Mask src="/images/detailsleaf.svg" w={857} h={585} className={`${leaf} -left-24 top-0`} />
       <Mask src="/images/detailsleaf.svg" w={857} h={585} className={`${leaf} -right-24 top-0 -scale-x-100`} />
 
-      <div className="relative mx-auto grid max-w-5xl grid-cols-[auto_1fr_auto] items-start gap-4 md:gap-8">
-        <span aria-hidden className="font-serif text-8xl font-black leading-[0.8] text-on-band/35 md:text-[9rem]">“</span>
+      <div className="relative mx-auto grid max-w-5xl grid-cols-[auto_1fr_auto] items-start gap-2 md:gap-8">
+        <span aria-hidden className="font-serif text-6xl font-black leading-[0.8] text-on-band/35 md:text-[9rem]">“</span>
 
         <div className="min-h-[19rem] md:min-h-[16rem]" aria-live={paused ? "polite" : "off"}>
           <AnimatePresence mode="wait" initial={false}>
@@ -94,19 +82,24 @@ export function Testimonials() {
               exit={reduce ? undefined : { opacity: 0, y: -10 }}
               transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
             >
-              <p className="mx-auto max-w-3xl pt-3 text-[15px] leading-relaxed md:text-base">{q.text}</p>
-              <h3 className="mt-12 text-4xl">{q.name}</h3>
+              <p className="mx-auto max-w-3xl break-words pt-3 text-[15px] leading-relaxed md:text-base">{q.text}</p>
+              <h3 className="mt-8 break-words text-3xl md:mt-12 md:text-4xl">{q.name}</h3>
               <div aria-hidden className="mx-auto my-3 h-px w-16 bg-on-band/40" />
               <p className="text-sm italic text-on-band/90">{q.role}</p>
+              {!live.length && (
+                <a href="#rsvp" className="mt-5 inline-block text-sm font-semibold underline underline-offset-4">
+                  Dejar mi bendición
+                </a>
+              )}
             </motion.div>
           </AnimatePresence>
         </div>
 
-        <span aria-hidden className="font-serif text-8xl font-black leading-[0.8] text-on-band/35 md:text-[9rem]">”</span>
+        <span aria-hidden className="font-serif text-6xl font-black leading-[0.8] text-on-band/35 md:text-[9rem]">”</span>
       </div>
 
       <div className="relative mt-4 flex justify-center gap-2">
-        {quotes.map((_, n) => (
+        {quotes.length > 1 && quotes.map((_, n) => (
           <button
             key={n}
             onClick={() => setI(n)}

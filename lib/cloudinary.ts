@@ -27,7 +27,7 @@ export function sign(params: Record<string, string | number>, secret: string) {
 let cache: { at: number; tag: string; photos: Photo[] } | null = null;
 
 /** Newest photos with the wedding tag. Cached briefly: the Admin API has an hourly request limit. */
-export async function listPhotos(limit = 60): Promise<Photo[]> {
+export async function listPhotos(limit = 500): Promise<Photo[]> {
   const c = cloudinaryConfig();
   if (!c) return [];
   if (cache && cache.tag === c.tag && Date.now() - cache.at < 30_000) return cache.photos;

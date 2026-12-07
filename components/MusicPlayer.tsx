@@ -68,6 +68,30 @@ export function MusicPlayer() {
     };
   }, []);
 
+  // Phones and tablets: stop when the visitor switches app, changes tab or locks the screen,
+  // and continue on return. Computers keep playing in the background.
+  useEffect(() => {
+    const a = getAudio();
+    if (!a || !window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+    let resume = false;
+    const pauseIfHidden = () => {
+      if (!document.hidden || a.paused) return;
+      resume = true;
+      a.pause();
+    };
+    const onVisibility = () => {
+      if (document.hidden) return pauseIfHidden();
+      if (resume) tryPlay(); // does nothing if the visitor muted it
+      resume = false;
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    a.addEventListener("play", pauseIfHidden); // the song may start after they have already left
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      a.removeEventListener("play", pauseIfHidden);
+    };
+  }, []);
+
   const toggle = () => {
     const a = getAudio();
     if (!a) return;

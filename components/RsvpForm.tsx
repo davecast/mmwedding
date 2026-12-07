@@ -6,9 +6,14 @@ import { LIMITS, type RsvpInput } from "@/lib/rsvp-schema";
 export const BLESSINGS_UPDATED = "mm-blessings-updated";
 
 const field =
-  "w-full border-b border-line/50 bg-transparent px-1 py-3 text-sm outline-none placeholder:text-ink/65 transition-colors focus:border-heading aria-[invalid=true]:border-red-500";
+  // 16px on phones: iPhones zoom the whole page when a focused field is smaller
+  "w-full border-b border-line/50 bg-transparent px-1 py-3 text-base md:text-sm outline-none placeholder:text-ink/65 transition-colors focus:border-heading aria-[invalid=true]:border-red-500";
 
-type Status = "idle" | "sending" | "done" | "error";
+/** Whole box is clickable and lights up when chosen. */
+const choice =
+  "flex cursor-pointer items-center gap-3 border border-line/40 px-4 py-3.5 transition-colors hover:border-line has-checked:border-line has-checked:bg-line/15";
+
+type Status ="idle" | "sending" | "done" | "error";
 type Errors = Partial<Record<keyof RsvpInput, string>>;
 
 /** Native validation, in Spanish. */
@@ -93,12 +98,12 @@ export function RsvpForm() {
         {...required}
       />
 
-      <fieldset className="flex flex-wrap gap-6 text-sm" aria-invalid={Boolean(errors.attend)}>
+      <fieldset className="grid gap-3 text-sm sm:grid-cols-2" aria-invalid={Boolean(errors.attend)}>
         <legend className="sr-only">¿Asistirás?</legend>
-        <label className="flex items-center gap-2">
+        <label className={choice}>
           <input type="radio" name="attend" value="yes" className="accent-heading" required {...radio} /> Sí, asistiré.
         </label>
-        <label className="flex items-center gap-2">
+        <label className={choice}>
           <input type="radio" name="attend" value="no" className="accent-heading" required {...radio} /> Lo siento, no puedo ir.
         </label>
       </fieldset>
