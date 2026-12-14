@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 // Imported so replacing the file changes its URL and skips old caches
 import godparentsPhoto from "@/public/images/pad.webp";
+import officiantPhoto from "@/public/images/rafa.jpeg";
 import darleyPhoto from "@/public/images/darley.jpg";
 import ginellPhoto from "@/public/images/ginell.jpg";
 import isaPhoto from "@/public/images/isa.jpg";
@@ -240,7 +241,46 @@ function Godparents() {
   );
 }
 
-/** Bridesmaids, a quote band, then the godparents. */
+/** The friend who will bless the union. Edit the words here. */
+const OFFICIANT = {
+  title: "Quien bendice nuestra unión",
+  quote: "Tu matrimonio es un gran ejemplo para nosotros",
+  paragraphs: [
+    "Estimamos mucho tu amistad incondicional, y que junto con tu esposa hayas sido de mucho apoyo y ejemplo para nosotros, tu matrimonio es uno que admiramos y tenemos como referente.",
+    "De verdad es un honor que seas tú, de la mano de Dios, quien bendiga nuestra unión y nuestra futura familia.",
+  ],
+};
+
+/** Text on the left, portrait on the right (on phones the portrait comes first). */
+function Officiant() {
+  return (
+    <section id="rafa" className="relative overflow-hidden bg-paper-alt px-5 py-24">
+      <Mask src="/images/detailsleaf.svg" w={857} h={585} className="pointer-events-none absolute -left-28 top-10 hidden w-[32rem] max-w-none -scale-x-100 select-none text-line opacity-30 md:block" />
+      <Mask src="/images/detailsleaf2.svg" w={424} h={398} className="pointer-events-none absolute -right-16 bottom-6 hidden w-72 max-w-none -scale-x-100 select-none text-line opacity-30 md:block" />
+
+      <div className="relative mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[6fr_5fr] md:gap-20">
+        <Reveal from="right" className="mx-auto w-full max-w-sm md:order-last md:max-w-none">
+          {/* Offset frame behind the portrait, mirrored from the godparents */}
+          <div className="relative">
+            <span aria-hidden className="absolute -bottom-3 -left-3 right-3 top-3 border border-line" />
+            <Image src={officiantPhoto} alt="Rafa, quien bendice la unión de Marguin y María" sizes="(min-width: 768px) 430px, 90vw" className="relative h-auto w-full" />
+          </div>
+        </Reveal>
+
+        <Reveal from="left" delay={0.1} className="text-center">
+          <h2 className="font-serif text-[clamp(2rem,3.6vw,3rem)] text-heading">{OFFICIANT.title}</h2>
+          <Mask src="/images/ourstory.svg" w={189} h={26} className="mx-auto mt-4 w-[189px] text-line" />
+          <h3 className="mx-auto mt-8 max-w-md font-serif text-2xl italic leading-snug text-heading">“{OFFICIANT.quote}”</h3>
+          {OFFICIANT.paragraphs.map((p) => (
+            <p key={p} className="mx-auto mt-6 max-w-md text-[15px] leading-relaxed">{p}</p>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** Bridesmaids, a quote band, the godparents, then the friend who blesses the union. */
 export function Party() {
   return (
     <>
@@ -257,6 +297,8 @@ export function Party() {
       <Testimonials />
 
       <Godparents />
+
+      <Officiant />
     </>
   );
 }
